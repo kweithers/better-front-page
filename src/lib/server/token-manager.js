@@ -1,4 +1,4 @@
-import { TWITCH_CLIENT_SECRET } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 
 let cachedToken = null;
 let tokenExpiresAt = 0;
@@ -11,7 +11,7 @@ export async function getAppAccessToken() {
 
   const url = new URL('https://id.twitch.tv/oauth2/token');
   url.searchParams.set('client_id', 'inzsbvgt26ismaczn8ndeq8lq6gueh');
-  url.searchParams.set('client_secret', TWITCH_CLIENT_SECRET);
+  url.searchParams.set('client_secret', env.TWITCH_CLIENT_SECRET);
   url.searchParams.set('grant_type', 'client_credentials');
 
   const response = await fetch(url.toString(), { method: 'POST' });
