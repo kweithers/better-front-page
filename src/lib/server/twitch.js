@@ -1,4 +1,4 @@
-import { APP_ACCESS_TOKEN } from '$env/static/private'
+import { getAppAccessToken } from '$lib/server/token-manager.js';
 
 export const categoryNumberMap = new Map([
   ["chess", 743],
@@ -16,12 +16,13 @@ export const categoryNumberMap = new Map([
 ]);
 
 async function getStreamers(n, id) {
+  const token = await getAppAccessToken();
   const url = 'https://api.twitch.tv/helix/streams?first=' + n + '&game_id=' + id;
 
   const response = await fetch(url, {
     method: 'GET',
     headers: {
-      Authorization: " Bearer " + APP_ACCESS_TOKEN,
+      Authorization: 'Bearer ' + token,
       'Client-Id': 'inzsbvgt26ismaczn8ndeq8lq6gueh',
     }
   });
@@ -44,12 +45,13 @@ async function getStreamers(n, id) {
 }
 
 async function getStreamersAllCategories(n) {
+  const token = await getAppAccessToken();
   const url = 'https://api.twitch.tv/helix/streams?first=' + n
 
   const response = await fetch(url, {
     method: 'GET',
     headers: {
-      Authorization: " Bearer " + APP_ACCESS_TOKEN,
+      Authorization: 'Bearer ' + token,
       'Client-Id': 'inzsbvgt26ismaczn8ndeq8lq6gueh',
     }
   });
@@ -72,11 +74,12 @@ async function getStreamersAllCategories(n) {
 }
 
 async function getImageURL(id) {
+  const token = await getAppAccessToken();
   const url = "https://api.twitch.tv/helix/users?id=" + id;
   const response = await fetch(url, {
     method: "GET",
     headers: {
-      Authorization: " Bearer " + APP_ACCESS_TOKEN,
+      Authorization: 'Bearer ' + token,
       "Client-Id": "inzsbvgt26ismaczn8ndeq8lq6gueh",
     },
   });
